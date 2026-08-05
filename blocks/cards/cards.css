@@ -1,54 +1,65 @@
 .cards > ul {
   list-style: none;
-  margin: 0;
+  margin: 1.5rem 0 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(auto-fill, minmax(16.5rem, 1fr));
+  gap: 1px;
+  background: var(--border-color);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  overflow: hidden;
 }
 
 .cards > ul > li {
-  border: 1px solid var(--border-color);
-  background:
-    linear-gradient(165deg, rgb(167 139 250 / 6%) 0%, transparent 42%),
-    var(--surface-color);
-  border-radius: 14px;
-  overflow: hidden;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+  border: 0;
+  background: var(--surface-color, #0f0f0f);
+  border-radius: 0;
+  transition: background 0.2s ease;
 }
 
 .cards > ul > li:hover {
-  border-color: var(--border-strong);
-  box-shadow: 0 0 0 1px var(--border-color), 0 16px 40px rgb(0 0 0 / 35%);
-  transform: translateY(-2px);
+  background: var(--surface-high, #161616);
+  transform: none;
+  box-shadow: none;
+  border-color: transparent;
 }
 
 .cards .cards-card-body {
-  margin: 20px 22px 24px;
+  margin: 1.4rem 1.35rem 1.55rem;
 }
 
 .cards .cards-card-body h3,
 .cards .cards-card-body h4,
 .cards .cards-card-body p:first-child strong {
-  margin-top: 0;
+  margin: 0 0 0.45em;
   color: #fff;
-  font-size: var(--heading-font-size-s);
-  letter-spacing: -0.01em;
+  font-size: 1.1rem;
+  letter-spacing: -0.02em;
+  font-weight: 650;
 }
 
 .cards .cards-card-body p {
   color: var(--text-muted);
   font-size: var(--body-font-size-s);
-  margin: 0.5em 0;
+  margin: 0;
+  line-height: 1.55;
 }
 
 .cards .cards-card-body a:any-link {
   font-weight: 600;
+  color: #fff;
+  border-bottom-color: rgb(255 255 255 / 30%);
+}
+
+.cards .cards-card-body a:hover {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
 }
 
 .cards .cards-card-image {
   line-height: 0;
-  background: var(--surface-high);
+  background: #000;
 }
 
 .cards > ul > li img {
