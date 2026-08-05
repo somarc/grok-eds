@@ -43,11 +43,14 @@ export default function decorate(block) {
     const poster = document.createElement('div');
     poster.className = 'video-hero-poster';
     poster.setAttribute('aria-hidden', 'true');
+    // Prefer the authored picture (EDS optimized sources) when present
+    const picture = posterImg.closest('picture');
+    const mediaNode = picture || posterImg;
     posterImg.removeAttribute('loading');
     posterImg.fetchPriority = 'high';
     posterImg.decoding = 'async';
     posterImg.alt = posterImg.alt || '';
-    poster.appendChild(posterImg);
+    poster.appendChild(mediaNode);
     block.appendChild(poster);
     block.classList.add('has-poster');
   }
