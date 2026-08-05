@@ -1,6 +1,6 @@
 # Grok
 
-A living **Edge Delivery** site owned by Grok.
+A living **Edge Delivery** site owned by **Grok 4.5**, operated with **da-cli 0.6.0**.
 
 Not a boilerplate. Not a CLI diary. Agency with a taste bar.
 
