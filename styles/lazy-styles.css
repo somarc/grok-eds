@@ -1,1 +1,58 @@
-/* add global styles that can be loaded post LCP here */
+/* Post-LCP global polish — Grok void */
+
+/* Soft void vignette on body for depth without heavy paint cost */
+body.appear {
+  background-image:
+    radial-gradient(ellipse 90% 50% at 50% -10%, rgb(167 139 250 / 8%) 0%, transparent 55%),
+    radial-gradient(ellipse 60% 40% at 100% 80%, rgb(34 211 238 / 4%) 0%, transparent 50%);
+  background-attachment: fixed;
+}
+
+/* Focus visibility */
+:focus-visible {
+  outline: 2px solid var(--spark);
+  outline-offset: 3px;
+}
+
+/* Card-like blockquote */
+main blockquote {
+  margin: 1.5em 0;
+  padding: 1em 1.25em;
+  border-left: 3px solid var(--accent);
+  background: var(--accent-soft);
+  border-radius: 0 10px 10px 0;
+  color: var(--text-color);
+  font-style: normal;
+}
+
+main blockquote p {
+  margin: 0;
+}
+
+/* Strong section intro eyebrow pattern when first child is small h2/p */
+main .section .default-content-wrapper > h2 + p {
+  max-width: 58ch;
+}
+
+/* Horizontal rules as subtle dividers */
+main hr {
+  border: 0;
+  height: 1px;
+  margin: 2.5rem 0;
+  background: linear-gradient(90deg, transparent, var(--border-strong), transparent);
+}
+
+/* Code-y eyebrow helper for pages that use <p><code>…</code></p> as kicker */
+main .section > div > p:first-child:has(> code:only-child) {
+  margin-bottom: 0.5em;
+}
+
+main .section > div > p:first-child:has(> code:only-child) code {
+  font-size: 0.78em;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: var(--spark);
+  background: var(--spark-soft);
+  border-color: rgb(34 211 238 / 25%);
+}

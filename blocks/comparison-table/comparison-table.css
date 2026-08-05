@@ -1,29 +1,61 @@
 .comparison-table .comparison-table-scroll {
   overflow-x: auto;
   border: 1px solid var(--border-color);
-  border-radius: 8px;
+  border-radius: 12px;
+  background: var(--surface-color);
+  box-shadow: 0 12px 40px rgb(0 0 0 / 25%);
 }
 
 .comparison-table table {
   width: 100%;
-  min-width: 680px;
+  min-width: 640px;
   border-collapse: collapse;
-  background: var(--surface-color);
+  background: transparent;
 }
 
 .comparison-table th,
 .comparison-table td {
-  padding: 14px 16px;
+  padding: 16px 18px;
   border-bottom: 1px solid var(--border-color);
   text-align: left;
   vertical-align: top;
+  font-size: var(--body-font-size-s);
 }
 
 .comparison-table th {
-  background: var(--dark-color);
-  color: var(--background-color);
+  background: linear-gradient(180deg, rgb(167 139 250 / 12%) 0%, rgb(167 139 250 / 6%) 100%);
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  border-bottom-color: var(--border-strong);
+}
+
+.comparison-table th:first-child {
+  color: var(--spark, #22d3ee);
+  font-family: var(--mono-font-family);
+  font-size: 0.85em;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.comparison-table td {
+  color: var(--text-color);
+}
+
+.comparison-table td:first-child {
+  color: var(--text-muted);
+  width: 38%;
 }
 
 .comparison-table tr:last-child td {
   border-bottom: 0;
+}
+
+.comparison-table tbody tr:hover td {
+  background: rgb(167 139 250 / 4%);
+}
+
+.comparison-table code {
+  font-size: 0.9em;
 }

@@ -1,69 +1,90 @@
 /**
- * video-hero block
- * Cinematic full-bleed background video hero.
- * Follows the 0.3.0 contract from `da block inspect video-hero`.
- *
- * Expected authoring (inside a section wrapper for class preservation):
- * <div class="video-hero">
- *   <div>
- *     <div><a href="/media/hero.mp4">Descriptive title</a></div>
- *   </div>
- *   <div>
- *     <div>
- *       <h1>Headline</h1>
- *       <p>Supporting copy</p>
- *       <p><strong><a href="...">Primary CTA</a></strong> <em><a href="...">Secondary</a></em></p>
- *     </div>
- *   </div>
- * </div>
+ * Cinematic full-bleed video hero.
+ * Authoring: optional video link row, optional poster img row, then copy.
+ * @see eds-cinematic-hero skill
  */
-
 export default function decorate(block) {
   const rows = [...block.children];
 
-  if (rows.length < 2) {
-    // eslint-disable-next-line no-console
-    console.warn('[video-hero] Block requires 2 rows: [video link] + [overlay content]');
-    return;
-  }
+  let videoSrc = null;
+  let posterImg = null;
 
-  // Row 1: video source
-  const videoLink = rows[0].querySelector('a');
-  const videoSrc = videoLink ? videoLink.href : null;
+  rows.forEach((row) => {
+    if (!videoSrc) {
+      const a = row.querySelector('a[href]');
+      if (a && /\.(mp4|webm|ogg)(\?|#|$)/i.test(a.href)) {
+        videoSrc = a.href;
+        row.remove();
+        return;
+      }
+    }
 
-  // Row 2: overlay content (headline, body, CTAs)
-  const content = rows[1].querySelector('div') || rows[1];
+    if (!posterImg) {
+      const img = row.querySelector('img');
+      const onlyMedia = img && !row.querySelector('h1, h2, h3, h4, h5, h6, a.button');
+      if (onlyMedia) {
+        posterImg = img;
+        row.remove();
+      }
+    }
+  });
 
-  // Clear authored table structure
+  const content = document.createElement('div');
+  content.className = 'video-hero-content';
+  [...block.children].forEach((row) => {
+    [...row.children].forEach((cell) => {
+      while (cell.firstChild) content.appendChild(cell.firstChild);
+    });
+  });
+
   block.innerHTML = '';
 
-  // Create video element (hero-appropriate attributes)
-  if (videoSrc) {
-    const video = document.createElement('video');
-    video.src = videoSrc;
-    video.autoplay = true;
-    video.loop = true;
-    video.muted = true;
-    video.playsInline = true;
-    video.setAttribute('aria-hidden', 'true');
-
-    // Basic error handling for missing media
-    video.addEventListener('error', () => {
-      // eslint-disable-next-line no-console
-      console.warn(`[video-hero] Failed to load video: ${videoSrc}`);
-      block.classList.add('video-failed');
-    });
-
-    block.appendChild(video);
+  if (posterImg) {
+    const poster = document.createElement('div');
+    poster.className = 'video-hero-poster';
+    poster.setAttribute('aria-hidden', 'true');
+    posterImg.removeAttribute('loading');
+    posterImg.fetchPriority = 'high';
+    posterImg.decoding = 'async';
+    posterImg.alt = posterImg.alt || '';
+    poster.appendChild(posterImg);
+    block.appendChild(poster);
+    block.classList.add('has-poster');
   }
 
-  // Overlay content container (styled via CSS)
-  const overlay = document.createElement('div');
-  overlay.className = 'video-hero-content';
-  overlay.appendChild(content.cloneNode(true));
+  if (videoSrc) {
+    const video = document.createElement('video');
+    video.autoplay = true;
+    video.muted = true;
+    video.loop = true;
+    video.playsInline = true;
+    video.setAttribute('aria-hidden', 'true');
+    video.setAttribute('playsinline', '');
+    if (posterImg?.src) video.poster = posterImg.src;
+    const source = document.createElement('source');
+    source.src = videoSrc;
+    source.type = videoSrc.includes('.webm') ? 'video/webm' : 'video/mp4';
+    video.appendChild(source);
+    block.appendChild(video);
+    block.classList.add('has-video');
 
-  block.appendChild(overlay);
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion) {
+      video.removeAttribute('autoplay');
+      video.pause?.();
+      block.classList.add('reduced-motion');
+    } else {
+      video.play?.().catch(() => {
+        block.classList.add('video-failed');
+      });
+    }
 
-  // Mark as decorated for any future CSS/JS targeting
+    video.addEventListener('error', () => {
+      block.classList.add('video-failed');
+    });
+  }
+
+  block.appendChild(content);
+  block.classList.add('is-cinematic');
   block.dataset.videoHero = 'true';
 }

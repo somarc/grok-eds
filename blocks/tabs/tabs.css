@@ -1,34 +1,50 @@
-/* tabs block - accessible, clean tabs */
+/* tabs block — Grok void */
 
 .tabs-list {
   display: flex;
-  border-bottom: 1px solid var(--border-color, #dadada);
-  margin-bottom: 1rem;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--border-color, rgb(167 139 250 / 14%));
+  margin-bottom: 1.25rem;
   gap: 4px;
 }
 
 .tabs-list button[role="tab"] {
   background: none;
   border: none;
-  padding: 0.75rem 1.25rem;
+  padding: 0.8rem 1.15rem;
   font-weight: 600;
+  font-size: var(--body-font-size-s, 16px);
   cursor: pointer;
-  border-bottom: 3px solid transparent;
-  color: var(--text-color, inherit);
-  transition: all 0.15s ease;
+  border-bottom: 2px solid transparent;
+  color: var(--text-muted, #8b8b9e);
+  transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+  border-radius: 8px 8px 0 0;
 }
 
 .tabs-list button[role="tab"][aria-selected="true"] {
-  border-bottom-color: var(--link-color, #000);
-  color: var(--link-color, #000);
+  border-bottom-color: var(--accent, #a78bfa);
+  color: #fff;
+  background: rgb(167 139 250 / 6%);
+}
+
+.tabs-list button[role="tab"]:focus-visible {
+  outline: 2px solid var(--spark, #22d3ee);
+  outline-offset: 2px;
 }
 
 .tabs-list button[role="tab"]:hover:not([aria-selected="true"]) {
-  background: rgb(0 0 0 / 3%);
+  color: var(--text-color, #e8e8ed);
+  background: rgb(167 139 250 / 4%);
 }
 
 .tabs-panels section[role="tabpanel"] {
-  padding: 1rem 0;
+  padding: 0.5rem 0 0.25rem;
+  color: var(--text-color, #e8e8ed);
+}
+
+.tabs-panels section[role="tabpanel"] p {
+  max-width: 62ch;
+  color: var(--text-muted, #8b8b9e);
 }
 
 .tabs-panels section[role="tabpanel"][hidden] {
