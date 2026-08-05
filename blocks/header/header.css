@@ -1,8 +1,11 @@
-/* header and nav layout */
+/* header and nav layout — Grok void glass */
+
 header .nav-wrapper {
-  background-color: var(--background-color);
+  background-color: rgb(5 5 8 / 88%);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border-color);
   width: 100%;
-  z-index: 2;
+  z-index: 100;
   position: fixed;
 }
 
@@ -28,11 +31,13 @@ header nav[aria-expanded='true'] {
     'tools tools' var(--nav-height) / auto 1fr;
   overflow-y: auto;
   min-height: 100dvh;
+  background-color: var(--background-color);
 }
 
 @media (width >= 900px) {
   header .nav-wrapper {
-    position: relative;
+    position: sticky;
+    top: 0;
   }
 
   header nav {
@@ -40,12 +45,13 @@ header nav[aria-expanded='true'] {
     justify-content: space-between;
     gap: 0 32px;
     max-width: 1264px;
-    padding: 0 32px;
+    padding: 0 40px;
   }
 
   header nav[aria-expanded='true'] {
     min-height: 0;
     overflow: visible;
+    background-color: transparent;
   }
 }
 
@@ -56,6 +62,20 @@ header nav p {
 
 header nav a:any-link {
   color: currentcolor;
+  text-decoration: none;
+}
+
+header .nav-brand a:any-link {
+  color: #fff;
+}
+
+header nav a:any-link:hover {
+  color: var(--link-hover-color);
+  text-decoration: none;
+}
+
+header .nav-brand a:any-link:hover {
+  color: var(--link-hover-color);
 }
 
 /* hamburger */
@@ -72,8 +92,8 @@ header nav .nav-hamburger button {
   border: 0;
   border-radius: 0;
   padding: 0;
-  background-color: var(--background-color);
-  color: inherit;
+  background-color: transparent;
+  color: var(--text-color);
   overflow: initial;
   text-overflow: initial;
   white-space: initial;
@@ -142,10 +162,27 @@ header nav[aria-expanded='true'] .nav-hamburger-icon::after {
 /* brand */
 header .nav-brand {
   grid-area: brand;
-  flex-basis: 128px;
-  font-size: var(--heading-font-size-s);
+  flex-basis: auto;
+  font-size: var(--body-font-size-s);
   font-weight: 700;
   line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+header .nav-brand .button {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+  color: #fff;
+  font-weight: 700;
+  box-shadow: none;
+}
+
+header .nav-brand .button:hover {
+  transform: none;
+  color: var(--link-hover-color);
+  background: transparent;
 }
 
 header nav .nav-brand img {
@@ -175,6 +212,7 @@ header nav .nav-sections ul {
 
 header nav .nav-sections ul > li {
   font-weight: 500;
+  color: var(--text-muted);
 }
 
 header nav .nav-sections ul > li > ul {
@@ -224,13 +262,22 @@ header nav .nav-sections ul > li > ul > li {
 
   header nav .nav-sections ul {
     display: flex;
-    gap: 24px;
+    gap: 28px;
     margin: 0;
+    justify-content: flex-end;
   }
 
   header nav .nav-sections .default-content-wrapper > ul > li {
     flex: 0 1 auto;
     position: relative;
+  }
+
+  header nav .nav-sections .default-content-wrapper > ul > li > a {
+    transition: color 0.15s ease;
+  }
+
+  header nav .nav-sections .default-content-wrapper > ul > li > a:hover {
+    color: #fff;
   }
 
   header nav .nav-sections .default-content-wrapper > ul > li > ul {
@@ -242,11 +289,14 @@ header nav .nav-sections ul > li > ul > li {
     display: block;
     position: absolute;
     left: -24px;
-    width: 200px;
+    width: 220px;
     top: 150%;
     padding: 16px;
-    background-color: var(--light-color);
+    background-color: var(--surface-high);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
     white-space: initial;
+    box-shadow: 0 12px 40px rgb(0 0 0 / 45%);
   }
 
   header nav .nav-sections .default-content-wrapper > ul > li > ul::before {
@@ -258,7 +308,7 @@ header nav .nav-sections ul > li > ul > li {
     height: 0;
     border-left: 8px solid transparent;
     border-right: 8px solid transparent;
-    border-bottom: 8px solid var(--light-color);
+    border-bottom: 8px solid var(--surface-high);
   }
 
   header nav .nav-sections .default-content-wrapper > ul > li > ul > li {

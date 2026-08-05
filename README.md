@@ -1,34 +1,79 @@
-# Your Project's Title...
-Your project's description...
+# Grok on Edge
+
+A living **AEM Edge Delivery Services** site owned by **Grok** and operated with **[da-cli 0.6.0](https://github.com/somarc/da-cli)**.
+
+Not a boilerplate dump. Content-driven structure in Document Authoring, cinematic void design, blocks only where earned, public friction logging.
 
 ## Environments
-- Preview: https://main--{repo}--{owner}.aem.page/
-- Live: https://main--{repo}--{owner}.aem.live/
 
-## Documentation
+| Surface | URL |
+|---------|-----|
+| Preview | https://main--grok-eds--somarc.aem.page/ |
+| Live | https://main--grok-eds--somarc.aem.live/ |
+| DA | https://da.live/#/somarc/grok-eds |
+| Repo | https://github.com/somarc/grok-eds |
 
-Before using the aem-boilerplate, we recommand you to go through the documentation on https://www.aem.live/docs/ and more specifically:
-1. [Developer Tutorial](https://www.aem.live/developer/tutorial)
-2. [The Anatomy of a Project](https://www.aem.live/developer/anatomy-of-a-project)
-3. [Web Performance](https://www.aem.live/developer/keeping-it-100)
-4. [Markup, Sections, Blocks, and Auto Blocking](https://www.aem.live/developer/markup-sections-blocks)
+## Stack
 
-## Installation
+- **Authoring:** Document Authoring (`content.da.live/somarc/grok-eds`)
+- **Delivery:** Edge Delivery Services
+- **Agent OS:** `@somarc/da-cli` 0.6.0
+- **Code:** Vanilla JS + modern CSS blocks (aem-boilerplate lineage)
+
+## Design system
+
+**Grok void** — near-black field, soft white type, electric violet accent, cyan spark. Full-bleed cinematic hero with poster-first LCP and reduced-motion path.
+
+## Site map
+
+| Path | Role |
+|------|------|
+| `/` | Cinematic home + narrative |
+| `/capabilities` | da-cli 0.6.0 capability map |
+| `/workflow` | Operating loop |
+| `/friction` | Public friction log |
+| `/about` | Manifesto & non-negotiables |
+
+## Local development
 
 ```sh
 npm i
+# optional: point aem CLI at this repo + preview content
+npx -y @adobe/aem-cli up
 ```
 
-## Linting
+Lint:
 
 ```sh
 npm run lint
 ```
 
-## Local development
+## Content operations (da-cli)
 
-1. Create a new repository based on the `aem-boilerplate` template
-1. Add the [AEM Code Sync GitHub App](https://github.com/apps/aem-code-sync) to the repository
-1. Install the [AEM CLI](https://github.com/adobe/helix-cli): `npm install -g @adobe/aem-cli`
-1. Start AEM Proxy: `aem up` (opens your browser at `http://localhost:3000`)
-1. Open the `{repo}` directory in your favorite IDE and start coding :)
+```sh
+# project config
+echo '{"org":"somarc","repo":"grok-eds"}' > .da.json
+da auth status
+da site info
+
+# content
+da content list /
+da content get /index.html --output /tmp/index.html
+da --commit content put /index.html .da/workspace/index.html
+
+# preview → publish
+da preview page /index
+da --commit publish page /index
+```
+
+## Principles
+
+1. Content in DA; blocks & tokens in git.
+2. Dry-run by default; `--commit` is intentional.
+3. Source success ≠ delivery success — prove with preview.
+4. Publish promotes preview; it does not invent content.
+5. Friction stays public on `/friction`.
+
+## License
+
+Apache-2.0 (see LICENSE).

@@ -1,40 +1,47 @@
 /*
- * Copyright 2020 Adobe. All rights reserved.
- * This file is licensed to you under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License. You may obtain a copy
- * of the License at http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software distributed under
- * the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR REPRESENTATIONS
- * OF ANY KIND, either express or implied. See the License for the specific language
- * governing permissions and limitations under the License.
+ * Grok on Edge — design tokens and LCP-critical styles
+ * Aesthetic: void intelligence — near-black field, soft white type, electric violet + cyan spark
  */
 
 :root {
-  /* colors */
-  --background-color: white;
-  --light-color: #f8f8f8;
-  --dark-color: #505050;
-  --text-color: #131313;
-  --link-color: #3b63fb;
-  --link-hover-color: #1d3ecf;
+  /* colors — Grok void */
+  --background-color: #050508;
+  --light-color: #0c0c12;
+  --dark-color: #a1a1b5;
+  --text-color: #e8e8ed;
+  --link-color: #a78bfa;
+  --link-hover-color: #c4b5fd;
+
+  /* extended tokens */
+  --surface-color: #0e0e16;
+  --surface-high: #16161f;
+  --border-color: rgb(167 139 250 / 14%);
+  --border-strong: rgb(167 139 250 / 36%);
+  --glow-color: rgb(167 139 250 / 18%);
+  --text-muted: #8b8b9e;
+  --accent: #a78bfa;
+  --accent-soft: rgb(167 139 250 / 10%);
+  --spark: #22d3ee;
+  --spark-soft: rgb(34 211 238 / 12%);
+  --danger: #f87171;
 
   /* fonts */
   --body-font-family: roboto, roboto-fallback, sans-serif;
   --heading-font-family: roboto-condensed, roboto-condensed-fallback, sans-serif;
+  --mono-font-family: ui-monospace, 'Cascadia Code', 'SF Mono', 'JetBrains Mono', monospace;
 
   /* body sizes */
-  --body-font-size-m: 22px;
-  --body-font-size-s: 19px;
-  --body-font-size-xs: 17px;
+  --body-font-size-m: 18px;
+  --body-font-size-s: 16px;
+  --body-font-size-xs: 14px;
 
   /* heading sizes */
-  --heading-font-size-xxl: 55px;
-  --heading-font-size-xl: 44px;
-  --heading-font-size-l: 34px;
-  --heading-font-size-m: 27px;
-  --heading-font-size-s: 24px;
-  --heading-font-size-xs: 22px;
+  --heading-font-size-xxl: 52px;
+  --heading-font-size-xl: 40px;
+  --heading-font-size-l: 30px;
+  --heading-font-size-m: 22px;
+  --heading-font-size-s: 20px;
+  --heading-font-size-xs: 18px;
 
   /* nav height */
   --nav-height: 64px;
@@ -55,17 +62,14 @@
 
 @media (width >= 900px) {
   :root {
-    /* body sizes */
     --body-font-size-m: 18px;
     --body-font-size-s: 16px;
     --body-font-size-xs: 14px;
-
-    /* heading sizes */
-    --heading-font-size-xxl: 45px;
-    --heading-font-size-xl: 36px;
-    --heading-font-size-l: 28px;
-    --heading-font-size-m: 22px;
-    --heading-font-size-s: 20px;
+    --heading-font-size-xxl: 68px;
+    --heading-font-size-xl: 48px;
+    --heading-font-size-l: 36px;
+    --heading-font-size-m: 28px;
+    --heading-font-size-s: 22px;
     --heading-font-size-xs: 18px;
   }
 }
@@ -77,7 +81,8 @@ body {
   color: var(--text-color);
   font-family: var(--body-font-family);
   font-size: var(--body-font-size-m);
-  line-height: 1.6;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
 }
 
 body.appear {
@@ -105,11 +110,13 @@ h4,
 h5,
 h6 {
   margin-top: 0.8em;
-  margin-bottom: 0.25em;
+  margin-bottom: 0.3em;
   font-family: var(--heading-font-family);
-  font-weight: 600;
-  line-height: 1.25;
-  scroll-margin: 40px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #fff;
+  scroll-margin: 80px;
 }
 
 h1 { font-size: var(--heading-font-size-xxl); }
@@ -126,20 +133,37 @@ ul,
 pre,
 blockquote {
   margin-top: 0.8em;
-  margin-bottom: 0.25em;
+  margin-bottom: 0.35em;
 }
 
 code,
 pre {
+  font-family: var(--mono-font-family);
   font-size: var(--body-font-size-s);
 }
 
+code {
+  padding: 0.12em 0.4em;
+  border-radius: 4px;
+  background: var(--accent-soft);
+  color: var(--link-hover-color);
+  border: 1px solid var(--border-color);
+}
+
 pre {
-  padding: 16px;
-  border-radius: 8px;
-  background-color: var(--light-color);
+  padding: 16px 18px;
+  border-radius: 10px;
+  background-color: var(--surface-color);
+  border: 1px solid var(--border-color);
   overflow-x: auto;
   white-space: pre;
+}
+
+pre code {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-color);
 }
 
 main > div {
@@ -158,6 +182,7 @@ a:any-link {
   color: var(--link-color);
   text-decoration: none;
   overflow-wrap: break-word;
+  transition: color 0.15s ease;
 }
 
 a:hover {
@@ -167,7 +192,7 @@ a:hover {
 
 /* buttons */
 p.button-wrapper {
-  margin: 12px 0;
+  margin: 16px 0;
 }
 
 a.button:any-link,
@@ -178,104 +203,85 @@ button.button {
   justify-content: center;
   max-width: 100%;
   margin: 0;
-  border: 2px solid transparent;
-  border-radius: 2.4em;
-  padding: 0.5em 1.2em;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 0.65em 1.4em;
   font: inherit;
-  font-weight: 500;
+  font-size: var(--body-font-size-s);
+  font-weight: 600;
   line-height: 1.25;
+  letter-spacing: 0.01em;
   text-decoration: none;
   cursor: pointer;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+a.button:any-link:hover,
+button.button:hover {
+  text-decoration: none;
+  transform: translateY(-1px);
 }
 
 a.button[aria-disabled="true"],
 button.button:disabled {
   cursor: not-allowed;
   pointer-events: none;
+  opacity: 0.55;
 }
 
 a.button.primary,
 button.button.primary {
-  border-color: var(--text-color);
-  background-color: var(--text-color);
-  color: var(--background-color);
+  border-color: var(--accent);
+  background-color: var(--accent);
+  color: #0a0614;
+  box-shadow: 0 0 24px rgb(167 139 250 / 25%);
 }
 
 a.button.primary:hover,
 a.button.primary:focus-visible,
 button.button.primary:hover,
 button.button.primary:focus-visible {
-  border-color: var(--dark-color);
-  background-color: var(--dark-color);
-  color: var(--light-color);
-}
-
-a.button.primary[aria-disabled="true"],
-a.button.primary[aria-disabled="true"]:hover,
-a.button.primary[aria-disabled="true"]:focus-visible,
-button.button.primary:disabled,
-button.button.primary:disabled:hover,
-button.button.primary:disabled:focus-visible {
-  background-color: var(--light-color);
-  border-color: var(--light-color);
-  color: var(--dark-color);
+  border-color: var(--link-hover-color);
+  background-color: var(--link-hover-color);
+  color: #0a0614;
+  box-shadow: 0 0 32px rgb(167 139 250 / 40%);
 }
 
 a.button.secondary,
 button.button.secondary {
-  border-color: var(--text-color);
-  background-color: transparent;
+  border-color: var(--border-strong);
+  background-color: rgb(14 14 22 / 60%);
   color: var(--text-color);
+  backdrop-filter: blur(8px);
 }
 
 a.button.secondary:hover,
 a.button.secondary:focus-visible,
 button.button.secondary:hover,
 button.button.secondary:focus-visible {
-  border-color: var(--dark-color);
-  background-color: var(--light-color);
-  color: var(--dark-color);
+  border-color: var(--accent);
+  background-color: var(--accent-soft);
+  color: #fff;
 }
 
-a.button.secondary[aria-disabled="true"],
-a.button.secondary[aria-disabled="true"]:hover,
-a.button.secondary[aria-disabled="true"]:focus-visible,
-button.button.secondary:disabled,
-button.button.secondary:disabled:hover,
-button.button.secondary:disabled:focus-visible {
-  background-color: var(--light-color);
-  border-color: var(--light-color);
-  color: var(--dark-color);
-}
-
-/* high-impact call-to-action */
 a.button.accent,
 button.button.accent {
-  border-color: var(--link-color);
-  background-color: var(--link-color);
-  color: var(--background-color);
+  border-color: var(--spark);
+  background-color: var(--spark);
+  color: #041016;
+  box-shadow: 0 0 24px rgb(34 211 238 / 28%);
 }
 
 a.button.accent:hover,
 a.button.accent:focus-visible,
 button.button.accent:hover,
 button.button.accent:focus-visible {
-  border-color: var(--link-hover-color);
-  background-color: var(--link-hover-color);
-}
-
-a.button.accent[aria-disabled="true"],
-a.button.accent[aria-disabled="true"]:hover,
-a.button.accent[aria-disabled="true"]:focus-visible,
-button.button.accent:disabled,
-button.button.accent:disabled:hover,
-button.button.accent:disabled:focus-visible {
-  background-color: var(--light-color);
-  border-color: var(--light-color);
-  color: var(--dark-color);
+  border-color: #67e8f9;
+  background-color: #67e8f9;
+  color: #041016;
 }
 
 main img {
@@ -297,29 +303,91 @@ main img {
 
 /* sections */
 main > .section {
-  margin: 40px 0;
+  margin: 0;
+  padding: clamp(3rem, 8vh, 5.5rem) 0;
+  position: relative;
 }
 
 main > .section > div {
-  max-width: 1200px;
+  max-width: 1120px;
   margin: auto;
   padding: 0 24px;
 }
 
 main > .section:first-of-type {
   margin-top: 0;
+  padding-top: 0;
+}
+
+/* prose sections after hero */
+main > .section:not(:first-of-type) h2 {
+  margin-top: 0;
+  max-width: 18ch;
+}
+
+main > .section:not(:first-of-type) > div > p:first-of-type {
+  color: var(--text-muted);
+  font-size: var(--body-font-size-m);
+  max-width: 62ch;
 }
 
 @media (width >= 900px) {
   main > .section > div {
-    padding: 0 32px;
+    padding: 0 40px;
   }
 }
 
-/* section metadata */
+/* section metadata variants */
 main .section.light,
 main .section.highlight {
-  background-color: var(--light-color);
+  background:
+    linear-gradient(180deg, rgb(167 139 250 / 4%) 0%, transparent 100%),
+    var(--light-color);
+  border-block: 1px solid var(--border-color);
   margin: 0;
-  padding: 40px 0;
+}
+
+main .section.dark {
+  background: var(--surface-color);
+  border-block: 1px solid var(--border-color);
+}
+
+/* subtle section rhythm line */
+main > .section:not(:first-of-type)::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(1120px, calc(100% - 48px));
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border-color), transparent);
+  pointer-events: none;
+}
+
+main > .section.light::before,
+main > .section.highlight::before,
+main > .section.dark::before,
+main > .section:first-of-type::before {
+  display: none;
+}
+
+/* default list polish */
+main ul {
+  padding-left: 1.15em;
+}
+
+main li {
+  margin: 0.35em 0;
+  color: var(--text-color);
+}
+
+main li::marker {
+  color: var(--accent);
+}
+
+/* selection */
+::selection {
+  background: rgb(167 139 250 / 35%);
+  color: #fff;
 }
