@@ -1,60 +1,50 @@
 .columns > div {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 1px;
+  background: var(--border-color);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  overflow: hidden;
 }
 
 .columns img {
   width: 100%;
-  border-radius: 12px;
-  border: 1px solid var(--border-color);
+  border-radius: 0;
+  border: 0;
 }
 
 .columns > div > div {
   order: 1;
-  padding: 0.25rem 0;
+  padding: 1.5rem 1.4rem;
+  background: var(--surface-color);
 }
 
 .columns > div > div h3,
 .columns > div > div h4 {
-  margin-top: 0;
+  margin: 0 0 0.45em;
   color: #fff;
 }
 
 .columns > div > div p {
   color: var(--text-muted);
   font-size: var(--body-font-size-s);
+  margin: 0;
 }
 
 .columns > div > .columns-img-col {
   order: 0;
+  padding: 0;
 }
 
 .columns > div > .columns-img-col img {
   display: block;
 }
 
-/* feature-card-like columns without images */
-.columns:not(:has(img)) > div > div {
-  background: var(--surface-color);
-  border: 1px solid var(--border-color);
-  border-radius: 14px;
-  padding: 1.35rem 1.4rem 1.5rem;
-  height: 100%;
-  box-sizing: border-box;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.columns:not(:has(img)) > div > div:hover {
-  border-color: var(--border-strong);
-  box-shadow: 0 12px 32px rgb(0 0 0 / 25%);
-}
-
 @media (width >= 900px) {
   .columns > div {
     align-items: stretch;
     flex-direction: unset;
-    gap: 20px;
   }
 
   .columns > div > div {
